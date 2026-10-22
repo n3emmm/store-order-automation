@@ -52,7 +52,7 @@ curl -X POST https://YOUR-N8N-URL/webhook/new-order \
 
 **Steps**
 
-1. In n8n, import `store-order-automation.json` (workflow menu, then Import from File).
+1. In n8n, import `store order automation.json` (workflow menu, then Import from File).
 2. Create the credentials. Credentials do not travel inside the JSON file.
    - Telegram: paste the bot token.
    - Google Sheets: connect your Google account through OAuth.
