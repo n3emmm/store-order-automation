@@ -1,0 +1,643 @@
+{
+  "name": "Store Order Automation",
+  "nodes": [
+    {
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "strict",
+            "version": 3
+          },
+          "conditions": [
+            {
+              "id": "d59893fa-c8e6-4d6d-b7c5-c939cb336c8a",
+              "leftValue": "={{ $json.body.budget }}",
+              "rightValue": "",
+              "operator": {
+                "type": "number",
+                "operation": "exists",
+                "singleValue": true
+              }
+            }
+          ],
+          "combinator": "and"
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.3,
+      "position": [
+        -704,
+        208
+      ],
+      "id": "0ffa452b-bf06-4c2c-947d-f3d08d861f40",
+      "name": "Check Data Complete"
+    },
+    {
+      "parameters": {
+        "rules": {
+          "values": [
+            {
+              "conditions": {
+                "options": {
+                  "caseSensitive": true,
+                  "leftValue": "",
+                  "typeValidation": "strict",
+                  "version": 3
+                },
+                "conditions": [
+                  {
+                    "leftValue": "={{ $json.body.budget }}",
+                    "rightValue": 1000,
+                    "operator": {
+                      "type": "number",
+                      "operation": "gt"
+                    },
+                    "id": "3b2eb9ae-a7d6-4924-a37f-72839c165ebc"
+                  }
+                ],
+                "combinator": "and"
+              }
+            }
+          ]
+        },
+        "options": {
+          "fallbackOutput": "extra",
+          "renameFallbackOutput": "normal"
+        }
+      },
+      "type": "n8n-nodes-base.switch",
+      "typeVersion": 3.4,
+      "position": [
+        -480,
+        112
+      ],
+      "id": "5834ac38-fc02-4d7d-a0e7-659671ea4f66",
+      "name": "Classify order"
+    },
+    {
+      "parameters": {
+        "chatId": "6522071846",
+        "text": "=طلب عادي جديد: {{ $json.body.name }} - {{ $json.body.budget }}$",
+        "additionalFields": {}
+      },
+      "type": "n8n-nodes-base.telegram",
+      "typeVersion": 1.2,
+      "position": [
+        -256,
+        400
+      ],
+      "id": "f55eabea-f331-4244-87dc-91865e0d167e",
+      "name": "Notify Regular Order",
+      "webhookId": "1f5e2943-cdf6-4c85-881c-09002432433c",
+      "credentials": {
+        "telegramApi": {
+          "id": "gIyHa65G6XxcrqTI",
+          "name": "Telegram account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "rule": {
+          "interval": [
+            {}
+          ]
+        }
+      },
+      "type": "n8n-nodes-base.scheduleTrigger",
+      "typeVersion": 1.3,
+      "position": [
+        -928,
+        -496
+      ],
+      "id": "1bdb63b1-42c6-4b6a-b78f-07797d341802",
+      "name": "Daily Schedule"
+    },
+    {
+      "parameters": {
+        "documentId": {
+          "__rl": true,
+          "value": "1impHVZ4Q-S3V41PGNxZWub98jE8W_63BwZUEjk3qZDc",
+          "mode": "list",
+          "cachedResultName": "store automation",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1impHVZ4Q-S3V41PGNxZWub98jE8W_63BwZUEjk3qZDc/edit?usp=drivesdk"
+        },
+        "sheetName": {
+          "__rl": true,
+          "value": "gid=0",
+          "mode": "list",
+          "cachedResultName": "orders",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1impHVZ4Q-S3V41PGNxZWub98jE8W_63BwZUEjk3qZDc/edit#gid=0"
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.googleSheets",
+      "typeVersion": 4.7,
+      "position": [
+        -704,
+        -592
+      ],
+      "id": "f61ee116-7d87-4743-83b2-945f0c9558b9",
+      "name": "Get Orders",
+      "credentials": {
+        "googleSheetsOAuth2Api": {
+          "id": "5th1lGIGskrKPJ5B",
+          "name": "Google Sheets account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "documentId": {
+          "__rl": true,
+          "value": "1impHVZ4Q-S3V41PGNxZWub98jE8W_63BwZUEjk3qZDc",
+          "mode": "list",
+          "cachedResultName": "store automation",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1impHVZ4Q-S3V41PGNxZWub98jE8W_63BwZUEjk3qZDc/edit?usp=drivesdk"
+        },
+        "sheetName": {
+          "__rl": true,
+          "value": 1524345707,
+          "mode": "list",
+          "cachedResultName": "prices",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1impHVZ4Q-S3V41PGNxZWub98jE8W_63BwZUEjk3qZDc/edit#gid=1524345707"
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.googleSheets",
+      "typeVersion": 4.7,
+      "position": [
+        -704,
+        -400
+      ],
+      "id": "41d5bd3f-5bfc-4096-9738-deccfa68f763",
+      "name": "Get Prices",
+      "credentials": {
+        "googleSheetsOAuth2Api": {
+          "id": "5th1lGIGskrKPJ5B",
+          "name": "Google Sheets account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "mode": "combine",
+        "fieldsToMatchString": "product",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.merge",
+      "typeVersion": 3.2,
+      "position": [
+        -480,
+        -496
+      ],
+      "id": "4d4c9f11-ee25-46be-a258-408b8370f226",
+      "name": "Merge Orders and Prices"
+    },
+    {
+      "parameters": {
+        "chatId": "6522071846",
+        "text": "=📊 تقرير يومي المنتج: {{ $json.product }} الكمية: {{ $json.qty }} السعر: {{ $json.price }}$",
+        "additionalFields": {}
+      },
+      "type": "n8n-nodes-base.telegram",
+      "typeVersion": 1.2,
+      "position": [
+        -256,
+        -496
+      ],
+      "id": "01597251-98b9-48d2-be10-00bae2299204",
+      "name": "Send Daily Report",
+      "webhookId": "c51c5963-b291-4631-87a9-ae525992958f",
+      "credentials": {
+        "telegramApi": {
+          "id": "gIyHa65G6XxcrqTI",
+          "name": "Telegram account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "chatId": "6522071846",
+        "text": "=⚠️ طلب ناقص بيانات: {{ $json.body.name }}",
+        "additionalFields": {}
+      },
+      "type": "n8n-nodes-base.telegram",
+      "typeVersion": 1.2,
+      "position": [
+        -480,
+        304
+      ],
+      "id": "33a9d6b7-fd45-485e-ac48-17e877885a48",
+      "name": "Alert Incomplete Order",
+      "webhookId": "e414d0f2-37d4-41ea-b07a-37e67e1d91e3",
+      "credentials": {
+        "telegramApi": {
+          "id": "gIyHa65G6XxcrqTI",
+          "name": "Telegram account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "chatId": "6522071846",
+        "text": "=⭐ طلب VIP جديد: {{ $json.body.name }} - {{ $json.body.budget }}$",
+        "additionalFields": {}
+      },
+      "type": "n8n-nodes-base.telegram",
+      "typeVersion": 1.2,
+      "position": [
+        -256,
+        -176
+      ],
+      "id": "2cdbc3f3-7d9a-497f-a064-b05966860452",
+      "name": "Notify VIP Order",
+      "webhookId": "37dc24e7-3ead-4c8c-a3e7-709a0686a6e3",
+      "credentials": {
+        "telegramApi": {
+          "id": "gIyHa65G6XxcrqTI",
+          "name": "Telegram account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "chatId": "6522071846",
+        "text": "={{ $json.type === \"vip\" ? \"أهلاً بك عميلنا المميز ⭐ وصلنا طلبك: \" + $json.product + \" × \" + $json.qty + \". طلبك له الأولوية وبنجهزه فوراً.\" : \"وصلنا طلبك: \" + $json.product + \" × \" + $json.qty + \". شكراً لك!\" }}",
+        "additionalFields": {}
+      },
+      "type": "n8n-nodes-base.telegram",
+      "typeVersion": 1.2,
+      "position": [
+        192,
+        16
+      ],
+      "id": "64f66de1-dd2b-4588-b5bc-8fe2f4c67445",
+      "name": "Send Customer Confirmation",
+      "webhookId": "bc663809-67d3-45c8-aeaa-eb2e513392fe",
+      "credentials": {
+        "telegramApi": {
+          "id": "gIyHa65G6XxcrqTI",
+          "name": "Telegram account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "chatId": "6522071846",
+        "text": "={{ \"⚠️ فشل حفظ طلب!\\nالعميل: \" + $('Check Data Complete').item.json.body.name + \"\\nالمنتج: \" + $('Check Data Complete').item.json.body.product + \" × \" + $('Check Data Complete').item.json.body.qty + \"\\nالنوع: \" + ($('Set Type VIP').isExecuted ? $('Set Type VIP').item.json.type : $('Set Type Normal').item.json.type) + \"\\nالخطأ: \" + $json.error }}",
+        "additionalFields": {}
+      },
+      "type": "n8n-nodes-base.telegram",
+      "typeVersion": 1.2,
+      "position": [
+        192,
+        208
+      ],
+      "id": "8c8494b2-88a7-491a-ab46-2efac367a333",
+      "name": "Alert Save Failed",
+      "webhookId": "eaa36284-1144-4c8a-817e-f5e9e2f40165",
+      "credentials": {
+        "telegramApi": {
+          "id": "gIyHa65G6XxcrqTI",
+          "name": "Telegram account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "operation": "append",
+        "documentId": {
+          "__rl": true,
+          "value": "1impHVZ4Q-S3V41PGNxZWub98jE8W_63BwZUEjk3qZDc",
+          "mode": "list",
+          "cachedResultName": "store automation",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1impHVZ4Q-S3V41PGNxZWub98jE8W_63BwZUEjk3qZDc/edit?usp=drivesdk"
+        },
+        "sheetName": {
+          "__rl": true,
+          "value": "gid=0",
+          "mode": "list",
+          "cachedResultName": "orders",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1impHVZ4Q-S3V41PGNxZWub98jE8W_63BwZUEjk3qZDc/edit#gid=0"
+        },
+        "columns": {
+          "mappingMode": "defineBelow",
+          "value": {
+            "product": "={{ $json.body.product.trim().toLowerCase().replace(/^./, c => c.toUpperCase()) }}",
+            "qty": "={{ $json.body.qty }}",
+            "name": "={{ $json.body.name }}",
+            "time": "={{ $now }}",
+            "type": "={{ $json.type }}"
+          },
+          "matchingColumns": [],
+          "schema": [
+            {
+              "id": "product",
+              "displayName": "product",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "qty",
+              "displayName": "qty",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "time",
+              "displayName": "time",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "type",
+              "displayName": "type",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "name",
+              "displayName": "name",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            }
+          ],
+          "attemptToConvertTypes": false,
+          "convertFieldsToString": false
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.googleSheets",
+      "typeVersion": 4.7,
+      "position": [
+        -32,
+        16
+      ],
+      "id": "c9afc8e2-fcff-480b-8816-28a89d227874",
+      "name": "Save Order to Sheet",
+      "credentials": {
+        "googleSheetsOAuth2Api": {
+          "id": "5th1lGIGskrKPJ5B",
+          "name": "Google Sheets account"
+        }
+      },
+      "onError": "continueErrorOutput"
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "22c00f20-d224-45ef-b57b-a9333958378a",
+              "name": "type",
+              "value": "vip",
+              "type": "string"
+            }
+          ]
+        },
+        "includeOtherFields": true,
+        "options": {}
+      },
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        -256,
+        208
+      ],
+      "id": "77128355-00cf-441a-a346-a28d0bd154a6",
+      "name": "Set Type VIP"
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "98b63a8d-966f-4414-b46e-f3b9213639a6",
+              "name": "type",
+              "value": "normal",
+              "type": "string"
+            }
+          ]
+        },
+        "includeOtherFields": true,
+        "options": {}
+      },
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        -256,
+        16
+      ],
+      "id": "dd5d0c76-d7dc-46f1-b7c6-e47bf9888902",
+      "name": "Set Type Normal"
+    },
+    {
+      "parameters": {
+        "httpMethod": "POST",
+        "path": "133a100c-ba88-4ff2-bb0b-41a8536902b0",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.webhook",
+      "typeVersion": 2.1,
+      "position": [
+        -928,
+        208
+      ],
+      "id": "c7f7d230-3e84-495c-bb68-93e283771efc",
+      "name": "Order Webhook",
+      "webhookId": "133a100c-ba88-4ff2-bb0b-41a8536902b0"
+    }
+  ],
+  "pinData": {},
+  "connections": {
+    "Check Data Complete": {
+      "main": [
+        [
+          {
+            "node": "Classify order",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Alert Incomplete Order",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Classify order": {
+      "main": [
+        [
+          {
+            "node": "Notify VIP Order",
+            "type": "main",
+            "index": 0
+          },
+          {
+            "node": "Set Type VIP",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Notify Regular Order",
+            "type": "main",
+            "index": 0
+          },
+          {
+            "node": "Set Type Normal",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Daily Schedule": {
+      "main": [
+        [
+          {
+            "node": "Get Orders",
+            "type": "main",
+            "index": 0
+          },
+          {
+            "node": "Get Prices",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Get Orders": {
+      "main": [
+        [
+          {
+            "node": "Merge Orders and Prices",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Get Prices": {
+      "main": [
+        [
+          {
+            "node": "Merge Orders and Prices",
+            "type": "main",
+            "index": 1
+          }
+        ]
+      ]
+    },
+    "Merge Orders and Prices": {
+      "main": [
+        [
+          {
+            "node": "Send Daily Report",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Notify VIP Order": {
+      "main": [
+        []
+      ]
+    },
+    "Save Order to Sheet": {
+      "main": [
+        [
+          {
+            "node": "Send Customer Confirmation",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Alert Save Failed",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Set Type VIP": {
+      "main": [
+        [
+          {
+            "node": "Save Order to Sheet",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Set Type Normal": {
+      "main": [
+        [
+          {
+            "node": "Save Order to Sheet",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Order Webhook": {
+      "main": [
+        [
+          {
+            "node": "Check Data Complete",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": false,
+  "settings": {
+    "executionOrder": "v1",
+    "binaryMode": "separate",
+    "availableInMCP": false
+  },
+  "versionId": "764168ac-4573-4268-b2b6-3f049112d915",
+  "meta": {
+    "templateCredsSetupCompleted": true,
+    "instanceId": "cefcebe8e5faf19e2fe75b7cc9c10533ab2dbe2de81cf4e31383f519b13ae626"
+  },
+  "nodeGroups": [],
+  "id": "5Oe1072SDqPSnkQ0",
+  "tags": []
+}
