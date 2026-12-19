@@ -1,8 +1,10 @@
-# Store Order Automation (n8n)
+# Store order intake and notifications
 
-An n8n workflow that receives store orders through a webhook, checks them, sorts them into VIP and regular, saves them to Google Sheets, and notifies the owner and the customer on Telegram. A second flow sends a daily sales report.
+Receive orders through a webhook, validate the required fields and route VIP and regular orders. The workflow saves orders to Google Sheets and uses Telegram for confirmations and failure alerts. A second flow prepares the daily report.
 
-![Workflow overview](workflow-screenshot.png)
+[Workflow JSON](Store%20Order%20Automation.json) · [Example request](#example-request) · [Setup](#setup)
+
+![n8n order validation, spreadsheet logging and Telegram notification paths](workflow-screenshot.png)
 
 ## What it does
 
@@ -52,7 +54,7 @@ curl -X POST https://YOUR-N8N-URL/webhook/new-order \
 
 **Steps**
 
-1. In n8n, import `store order automation.json` (workflow menu, then Import from File).
+1. In n8n, import `Store Order Automation.json` (workflow menu, then Import from File).
 2. Create the credentials. Credentials do not travel inside the JSON file.
    - Telegram: paste the bot token.
    - Google Sheets: connect your Google account through OAuth.
