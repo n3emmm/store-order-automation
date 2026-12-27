@@ -1,10 +1,16 @@
 # Store order intake and notifications
 
-Receive orders through a webhook, validate the required fields and route VIP and regular orders. The workflow saves orders to Google Sheets and uses Telegram for confirmations and failure alerts. A second flow prepares the daily report.
-
-[Workflow JSON](Store%20Order%20Automation.json) · [Example request](#example-request) · [Setup](#setup)
+A missing quantity can send a bad order to the sales sheet. This n8n example checks incoming fields, routes VIP and regular orders and prepares Telegram notifications.
 
 ![n8n order validation, spreadsheet logging and Telegram notification paths](workflow-screenshot.png)
+
+## Quick start
+
+Import [the inactive workflow](Store%20Order%20Automation.json) in a disposable n8n profile. Set a fresh path and Header Auth with the header X-Order-Key. Select test credentials and sheet tabs for every branch. Use the test listener with a synthetic order. [Setup](#setup)
+
+## Verification scope
+
+Imported into an isolated n8n 2.20.0 profile and exported again with the same node names and connections. The workflow stayed inactive. Checked the graph and inactive state. No live webhook, spreadsheet or Telegram delivery was tested in this review.
 
 ## What it does
 
@@ -38,8 +44,11 @@ Receive orders through a webhook, validate the required fields and route VIP and
 
 ## Example request
 
+Set TEST_WEBHOOK_URL to the test listener URL and ORDER_WEBHOOK_KEY to the matching private header value. Do not use production data.
+
 ```bash
-curl -X POST https://YOUR-N8N-URL/webhook/new-order \
+curl -X POST "$TEST_WEBHOOK_URL" \
+  -H "X-Order-Key: $ORDER_WEBHOOK_KEY" \
   -H "Content-Type: application/json" \
   -d '{"name": "Ahmad", "budget": 1500, "product": "Laptop", "qty": 1}'
 ```
@@ -62,7 +71,7 @@ curl -X POST https://YOUR-N8N-URL/webhook/new-order \
 4. Open each Google Sheets node and select your own spreadsheet and tabs.
 5. Open each Telegram node and set your own chat ID.
 6. Set the workflow timezone in the workflow settings.
-7. Publish the workflow. Use the production webhook URL, not the test URL. The test URL works for one request only.
+7. Keep the demo inactive. For a separate deployment, verify Header Auth and the new path before switching callers to its production URL.
 
 ## Tech used
 

@@ -79,7 +79,7 @@
     },
     {
       "parameters": {
-        "chatId": "6522071846",
+        "chatId": "YOUR_CHAT_ID",
         "text": "=طلب عادي جديد: {{ $json.body.name }} - {{ $json.body.budget }}$",
         "additionalFields": {}
       },
@@ -90,14 +90,7 @@
         400
       ],
       "id": "f55eabea-f331-4244-87dc-91865e0d167e",
-      "name": "Notify Regular Order",
-      "webhookId": "1f5e2943-cdf6-4c85-881c-09002432433c",
-      "credentials": {
-        "telegramApi": {
-          "id": "gIyHa65G6XxcrqTI",
-          "name": "Telegram account"
-        }
-      }
+      "name": "Notify Regular Order"
     },
     {
       "parameters": {
@@ -120,17 +113,13 @@
       "parameters": {
         "documentId": {
           "__rl": true,
-          "value": "1impHVZ4Q-S3V41PGNxZWub98jE8W_63BwZUEjk3qZDc",
-          "mode": "list",
-          "cachedResultName": "store automation",
-          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1impHVZ4Q-S3V41PGNxZWub98jE8W_63BwZUEjk3qZDc/edit?usp=drivesdk"
+          "value": "YOUR_SPREADSHEET_ID",
+          "mode": "id"
         },
         "sheetName": {
           "__rl": true,
-          "value": "gid=0",
-          "mode": "list",
-          "cachedResultName": "orders",
-          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1impHVZ4Q-S3V41PGNxZWub98jE8W_63BwZUEjk3qZDc/edit#gid=0"
+          "value": "",
+          "mode": "list"
         },
         "options": {}
       },
@@ -141,29 +130,19 @@
         -592
       ],
       "id": "f61ee116-7d87-4743-83b2-945f0c9558b9",
-      "name": "Get Orders",
-      "credentials": {
-        "googleSheetsOAuth2Api": {
-          "id": "5th1lGIGskrKPJ5B",
-          "name": "Google Sheets account"
-        }
-      }
+      "name": "Get Orders"
     },
     {
       "parameters": {
         "documentId": {
           "__rl": true,
-          "value": "1impHVZ4Q-S3V41PGNxZWub98jE8W_63BwZUEjk3qZDc",
-          "mode": "list",
-          "cachedResultName": "store automation",
-          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1impHVZ4Q-S3V41PGNxZWub98jE8W_63BwZUEjk3qZDc/edit?usp=drivesdk"
+          "value": "YOUR_SPREADSHEET_ID",
+          "mode": "id"
         },
         "sheetName": {
           "__rl": true,
-          "value": 1524345707,
-          "mode": "list",
-          "cachedResultName": "prices",
-          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1impHVZ4Q-S3V41PGNxZWub98jE8W_63BwZUEjk3qZDc/edit#gid=1524345707"
+          "value": "",
+          "mode": "list"
         },
         "options": {}
       },
@@ -174,13 +153,7 @@
         -400
       ],
       "id": "41d5bd3f-5bfc-4096-9738-deccfa68f763",
-      "name": "Get Prices",
-      "credentials": {
-        "googleSheetsOAuth2Api": {
-          "id": "5th1lGIGskrKPJ5B",
-          "name": "Google Sheets account"
-        }
-      }
+      "name": "Get Prices"
     },
     {
       "parameters": {
@@ -199,7 +172,7 @@
     },
     {
       "parameters": {
-        "chatId": "6522071846",
+        "chatId": "YOUR_CHAT_ID",
         "text": "=📊 تقرير يومي المنتج: {{ $json.product }} الكمية: {{ $json.qty }} السعر: {{ $json.price }}$",
         "additionalFields": {}
       },
@@ -210,18 +183,11 @@
         -496
       ],
       "id": "01597251-98b9-48d2-be10-00bae2299204",
-      "name": "Send Daily Report",
-      "webhookId": "c51c5963-b291-4631-87a9-ae525992958f",
-      "credentials": {
-        "telegramApi": {
-          "id": "gIyHa65G6XxcrqTI",
-          "name": "Telegram account"
-        }
-      }
+      "name": "Send Daily Report"
     },
     {
       "parameters": {
-        "chatId": "6522071846",
+        "chatId": "YOUR_CHAT_ID",
         "text": "=⚠️ طلب ناقص بيانات: {{ $json.body.name }}",
         "additionalFields": {}
       },
@@ -232,18 +198,11 @@
         304
       ],
       "id": "33a9d6b7-fd45-485e-ac48-17e877885a48",
-      "name": "Alert Incomplete Order",
-      "webhookId": "e414d0f2-37d4-41ea-b07a-37e67e1d91e3",
-      "credentials": {
-        "telegramApi": {
-          "id": "gIyHa65G6XxcrqTI",
-          "name": "Telegram account"
-        }
-      }
+      "name": "Alert Incomplete Order"
     },
     {
       "parameters": {
-        "chatId": "6522071846",
+        "chatId": "YOUR_CHAT_ID",
         "text": "=⭐ طلب VIP جديد: {{ $json.body.name }} - {{ $json.body.budget }}$",
         "additionalFields": {}
       },
@@ -254,18 +213,11 @@
         -176
       ],
       "id": "2cdbc3f3-7d9a-497f-a064-b05966860452",
-      "name": "Notify VIP Order",
-      "webhookId": "37dc24e7-3ead-4c8c-a3e7-709a0686a6e3",
-      "credentials": {
-        "telegramApi": {
-          "id": "gIyHa65G6XxcrqTI",
-          "name": "Telegram account"
-        }
-      }
+      "name": "Notify VIP Order"
     },
     {
       "parameters": {
-        "chatId": "6522071846",
+        "chatId": "YOUR_CHAT_ID",
         "text": "={{ $json.type === \"vip\" ? \"أهلاً بك عميلنا المميز ⭐ وصلنا طلبك: \" + $json.product + \" × \" + $json.qty + \". طلبك له الأولوية وبنجهزه فوراً.\" : \"وصلنا طلبك: \" + $json.product + \" × \" + $json.qty + \". شكراً لك!\" }}",
         "additionalFields": {}
       },
@@ -276,18 +228,11 @@
         16
       ],
       "id": "64f66de1-dd2b-4588-b5bc-8fe2f4c67445",
-      "name": "Send Customer Confirmation",
-      "webhookId": "bc663809-67d3-45c8-aeaa-eb2e513392fe",
-      "credentials": {
-        "telegramApi": {
-          "id": "gIyHa65G6XxcrqTI",
-          "name": "Telegram account"
-        }
-      }
+      "name": "Send Customer Confirmation"
     },
     {
       "parameters": {
-        "chatId": "6522071846",
+        "chatId": "YOUR_CHAT_ID",
         "text": "={{ \"⚠️ فشل حفظ طلب!\\nالعميل: \" + $('Check Data Complete').item.json.body.name + \"\\nالمنتج: \" + $('Check Data Complete').item.json.body.product + \" × \" + $('Check Data Complete').item.json.body.qty + \"\\nالنوع: \" + ($('Set Type VIP').isExecuted ? $('Set Type VIP').item.json.type : $('Set Type Normal').item.json.type) + \"\\nالخطأ: \" + $json.error }}",
         "additionalFields": {}
       },
@@ -298,31 +243,20 @@
         208
       ],
       "id": "8c8494b2-88a7-491a-ab46-2efac367a333",
-      "name": "Alert Save Failed",
-      "webhookId": "eaa36284-1144-4c8a-817e-f5e9e2f40165",
-      "credentials": {
-        "telegramApi": {
-          "id": "gIyHa65G6XxcrqTI",
-          "name": "Telegram account"
-        }
-      }
+      "name": "Alert Save Failed"
     },
     {
       "parameters": {
         "operation": "append",
         "documentId": {
           "__rl": true,
-          "value": "1impHVZ4Q-S3V41PGNxZWub98jE8W_63BwZUEjk3qZDc",
-          "mode": "list",
-          "cachedResultName": "store automation",
-          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1impHVZ4Q-S3V41PGNxZWub98jE8W_63BwZUEjk3qZDc/edit?usp=drivesdk"
+          "value": "YOUR_SPREADSHEET_ID",
+          "mode": "id"
         },
         "sheetName": {
           "__rl": true,
-          "value": "gid=0",
-          "mode": "list",
-          "cachedResultName": "orders",
-          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1impHVZ4Q-S3V41PGNxZWub98jE8W_63BwZUEjk3qZDc/edit#gid=0"
+          "value": "",
+          "mode": "list"
         },
         "columns": {
           "mappingMode": "defineBelow",
@@ -399,12 +333,6 @@
       ],
       "id": "c9afc8e2-fcff-480b-8816-28a89d227874",
       "name": "Save Order to Sheet",
-      "credentials": {
-        "googleSheetsOAuth2Api": {
-          "id": "5th1lGIGskrKPJ5B",
-          "name": "Google Sheets account"
-        }
-      },
       "onError": "continueErrorOutput"
     },
     {
@@ -458,8 +386,9 @@
     {
       "parameters": {
         "httpMethod": "POST",
-        "path": "133a100c-ba88-4ff2-bb0b-41a8536902b0",
-        "options": {}
+        "path": "replace-before-use-orders",
+        "options": {},
+        "authentication": "headerAuth"
       },
       "type": "n8n-nodes-base.webhook",
       "typeVersion": 2.1,
@@ -468,8 +397,7 @@
         208
       ],
       "id": "c7f7d230-3e84-495c-bb68-93e283771efc",
-      "name": "Order Webhook",
-      "webhookId": "133a100c-ba88-4ff2-bb0b-41a8536902b0"
+      "name": "Order Webhook"
     }
   ],
   "pinData": {},
@@ -632,12 +560,7 @@
     "binaryMode": "separate",
     "availableInMCP": false
   },
-  "versionId": "764168ac-4573-4268-b2b6-3f049112d915",
-  "meta": {
-    "templateCredsSetupCompleted": true,
-    "instanceId": "cefcebe8e5faf19e2fe75b7cc9c10533ab2dbe2de81cf4e31383f519b13ae626"
-  },
   "nodeGroups": [],
-  "id": "5Oe1072SDqPSnkQ0",
-  "tags": []
+  "tags": [],
+  "id": "PortfolioOrders1"
 }
